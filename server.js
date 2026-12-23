@@ -1,7 +1,7 @@
 const {createServer}=require('node:http')
 const {readFileSync:read}=require('node:fs')
 const {createHmac,timingSafeEqual}=require('node:crypto')
-const {menu,modes,states}=require('./menu')
+const {menu:sampleMenu,modes,states}=require('./menu')
 const {BOT_TOKEN,ADMIN_IDS='',DATABASE_URL,PORT=3000,DELIVERY_FEE='15000',LIVE}=process.env
 const admins=ADMIN_IDS.split(',').map(s=>s.trim()).filter(s=>/^[1-9]\d+$/.test(s))
 const fee=Number(DELIVERY_FEE)
@@ -22,7 +22,14 @@ function identity(raw,token){
   return Number.isSafeInteger(user.id)&&user.id>0?String(user.id):null
  }catch{return null}
 }
-function check(b){
+function validProduct(p){
+ const field=(v,min,max)=>typeof v==='string'&&v.trim().length>=min&&v.length<=max&&!/[\x00-\x1f]/.test(v)
+ return !!p&&field(p.name,1,70)&&field(p.category,1,35)&&p.category.trim()!=='Barchasi'&&
+ field(p.portion,0,40)&&Number.isInteger(p.price)&&p.price>=1&&p.price<=100000000&&
+ Number.isInteger(p.icon)&&p.icon>=0&&p.icon<8&&typeof p.active==='boolean'&&
+ (p.id===undefined||[p.id,p.revision].every(v=>Number.isSafeInteger(v)&&v>0&&v<=2147483647))
+}
+function check(b,menu=sampleMenu){
  if(!modes.includes(b.mode)||!Array.isArray(b.cart)||b.cart.length!==menu.length||
  !b.cart.every(n=>Number.isInteger(n)&&n>=0&&n<=20)||!b.cart.some(Boolean)||
  !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(String(b.key)))return
@@ -32,10 +39,10 @@ function check(b){
  const items=menu.map(([name,,,price],i)=>({name,price,n:b.cart[i]})).filter(x=>x.n)
  const delivery=b.mode===modes[2]?fee:0
  const total=items.reduce((a,x)=>a+x.price*x.n,delivery)
- if(total!==b.total)return
+ if(total>2147483647||total!==b.total)return
  return {items,delivery,mode:b.mode,phone:b.mode===modes[0]?'':phone,place:b.mode===modes[1]?'':place,total}
 }
-module.exports={identity,check}
+module.exports={identity,check,validProduct}
 if(require.main===module){
  const pool=DATABASE_URL?new(require('pg').Pool)({connectionString:DATABASE_URL,max:4,connectionTimeoutMillis:10000}):null
  const html=read('index.html','utf8').replace('<script src="menu.js"></script>',()=>'<script>'+read('menu.js','utf8')+'</script>')
@@ -50,8 +57,14 @@ if(require.main===module){
     return res.end(html)
    }
    const uid=identity(req.headers['x-telegram'],BOT_TOKEN),admin=!!uid&&admins.includes(uid)
-   if(req.url==='/config')return reply({live,admin,verified:!!uid,fee})
-   if(!live||!uid)return reply({},403)
+   const catalog=async(all=false)=>pool?(await pool.query('SELECT * FROM cafe_menu '+(all?'':'WHERE active')+' ORDER BY id')).rows:[]
+   if(req.url==='/config'){
+    const products=await catalog(admin)
+    const sample=!live&&!products.length&&(!pool||!(await pool.query('SELECT 1 FROM cafe_menu LIMIT 1')).rowCount)
+    return reply({live,admin,verified:!!uid,fee,products,sample})
+   }
+   const editing=req.url==='/menu'
+   if(editing?(!admin||!pool):(!live||!uid))return reply({},403)
    if(req.url==='/orders'&&req.method==='GET')return reply((await pool.query('SELECT id,details,created_at,total,status FROM cafe_orders WHERE uid=$1 ORDER BY id DESC LIMIT 30',[uid])).rows)
    if(req.url==='/staff'&&admin&&req.method==='GET')return reply((await pool.query("SELECT id,details,created_at,total,status FROM cafe_orders ORDER BY (status IN ('Yakunlandi','Bekor qilindi')),id DESC LIMIT 100")).rows)
    if(req.method!=='POST')return reply({},404)
@@ -60,11 +73,22 @@ if(require.main===module){
    for await(const part of req){body+=part;if(body.length>4096)return reply({},413)}
    let b
    try{b=JSON.parse(body)}catch{return reply({},400)}
+   if(editing){
+    if(!validProduct(b))return reply({},400)
+    const values=[b.name.trim(),b.category.trim(),b.portion.trim(),b.price,b.active,b.icon]
+    const result=b.id===undefined?
+     await pool.query('INSERT INTO cafe_menu(name,category,portion,price,active,icon) VALUES($1,$2,$3,$4,$5,$6) RETURNING id',values):
+     await pool.query('UPDATE cafe_menu SET name=$1,category=$2,portion=$3,price=$4,active=$5,icon=$6,revision=revision+1 WHERE id=$7 AND revision=$8 RETURNING id',[...values,b.id,b.revision])
+    return reply(result.rows[0]||{},result.rowCount?200:409)
+   }
    if(req.url==='/staff'&&admin&&states.includes(b?.status)&&/^\d+$/.test(b.id)){
     const result=await pool.query('UPDATE cafe_orders SET status=$1 WHERE id=$2 AND status=$3 RETURNING id',[b.status,b.id,b.before])
     return reply({},result.rowCount?200:409)
    }
-   const d=b&&check(b)
+   if(req.url!=='/orders'||!b)return reply({},400)
+   const rows=await catalog()
+   if(b.version!==rows.map(p=>p.id+'.'+p.revision).join(','))return reply({},409)
+   const d=check(b,rows.map(p=>[p.name,p.category,p.portion,p.price]))
    if(req.url!=='/orders'||!d)return reply({},400)
    if((recent.get(uid)||0)>=5)return reply({},429)
    recent.set(uid,(recent.get(uid)||0)+1)
