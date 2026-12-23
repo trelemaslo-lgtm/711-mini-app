@@ -15,3 +15,8 @@ Render xizmati https://cafe-711-mini.onrender.com . GitHub main o‘zgarganda Re
 
 Mijozning Telegram ID si, buyurtma tafsilotlari va kerak bo‘lsa telefon va manzili Neon bazasida saqlanadi. Ishga tushirishdan oldin maxfiylik shartlari va ma’lumotni saqlash muddatini belgilang. Hozir avtomatik o‘chirish yo‘q.
 Profil, sevimlilar, mavzu va xizmat turi joriy qurilmada saqlanadi. Neon bazasida mahsulotlar, kafe sozlamalari va haqiqiy buyurtmalar saqlanadi.
+
+## Bron va olib ketish
+Admin → Stollar va vaqt orqali stol raqamlari, sig‘im, ochilish va yopilish, bron davomiyligi hamda tayyorlash vaqtini kiriting. Jadval har kun bir xil, Toshkent vaqti. Standart sozlama 09:00–22:00, 90 daqiqalik bron, 30 daqiqa tayyorlash. Matnli ish vaqtini Kafe sozlamalarida ham moslang. Demo rejimida stol kiritilmagan bo‘lsa 2, 4 va 6 kishilik uchta sinov stoli ko‘rinadi. Haqiqiy rejimda faqat admin kiritgan stollar mavjud. Demo bron va buyurtmalar shu oynadagina saqlanadi.
+
+Bronlar 30 kun oldinga, 30 daqiqa oralig‘ida, kamida 15 daqiqa avval so‘raladi. Admin tasdiqlaguncha ham stol band bo‘ladi. Buyurtmalar → Bronlarim orqali bekor qilish mumkin. Olib ketish bugun va keyingi 7 kun uchun 15 daqiqa oralig‘ida ishlaydi. Hisobotga demo ma’lumot kirmaydi.
