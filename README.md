@@ -8,9 +8,10 @@ Node.js 20 yoki yuqori. npm install, npm test, npm start. Demo http://localhost:
 
 Render xizmati https://cafe-711-mini.onrender.com . GitHub main o‘zgarganda Render orqali Manual Deploy → Deploy latest commit tanlang. Neon PostgreSQL uchun DATABASE_URL Render Environment orqali ulanadi. schema.sql ishga tushganda bajariladi.
 
-1. Render Environment orqali BOT_TOKEN va ADMIN_IDS ni sozlang. Telegram ichida Admin → Mahsulot qo‘shish yoki Tahrirlash orqali nom, kategoriya, porsiya, narx va sotuv holatini saqlang. Namuna faqat demo rejimida, baza bo‘sh bo‘lganda chiqadi. LIVE=yes faqat menyu va tarif tayyor bo‘lgach yoqiladi.
+1. Render Environment orqali BOT_TOKEN va ADMIN_IDS ni sozlang. Telegram ichida Admin → Mahsulot qo‘shish yoki Tahrirlash orqali nom, kategoriya, porsiya, narx va sotuv holatini saqlang. Menyu bo‘sh boshlanadi. Kafe sozlamalarida tarif, manzil, telefon, ish vaqti va tanaffusni belgilang. LIVE=yes faqat menyu va tarif tayyor bo‘lgach yoqiladi.
 2. Telegram @BotFather orqali bot yarating. /setmenubutton orqali botni tanlab yuqoridagi HTTPS manzilni va Menyu nomini kiriting.
 3. Render Environment bo‘limida BOT_TOKEN, ADMIN_IDS (xodimlarning raqamli Telegram ID lari, vergul bilan), DELIVERY_FEE (so‘mda, namuna 15000) kiriting. Token va DATABASE_URL ni kodga joylamang.
 4. Xizmat hududini kelishib oling. Hudud avtomatik tekshirilmaydi. Sinovdan so‘ng LIVE=yes qilib qayta deploy qiling. LIVE olib tashlansa demo ishlaydi. Telegram sessiyasini bir soatdan keyin qayta oching.
 
 Mijozning Telegram ID si, buyurtma tafsilotlari va kerak bo‘lsa telefon va manzili Neon bazasida saqlanadi. Ishga tushirishdan oldin maxfiylik shartlari va ma’lumotni saqlash muddatini belgilang. Hozir avtomatik o‘chirish yo‘q.
+Profil, sevimlilar, mavzu va xizmat turi joriy qurilmada saqlanadi. Neon bazasida mahsulotlar, kafe sozlamalari va haqiqiy buyurtmalar saqlanadi.
