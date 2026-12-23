@@ -21,7 +21,9 @@ async function verifyBot(){
   console.log('Sezon bot verified @'+me.username)
   let button=await call('getChatMenuButton')
   if(me.username.toLowerCase()==='sezoncafebot'&&['default','commands'].includes(button.type)){
-   await call('setChatMenuButton',{menu_button:{type:'web_app',text:'Menyu',web_app:{url:target}}})
+   const saved=await call('setChatMenuButton',{menu_button:{type:'web_app',text:'Menyu',web_app:{url:target}}})
+   console.log('Sezon menu save',saved===true)
+   await new Promise(resolve=>setTimeout(resolve,3000))
    button=await call('getChatMenuButton')
   }
   const matches=button.type==='web_app'&&new URL(button.web_app.url).href===target
