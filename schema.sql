@@ -24,3 +24,17 @@ CREATE TABLE IF NOT EXISTS cafe_settings (
  contact varchar(40) NOT NULL DEFAULT '',
  revision int NOT NULL DEFAULT 1
 );
+CREATE TABLE IF NOT EXISTS cafe_service (
+ singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton),
+ plan jsonb NOT NULL,
+ revision integer NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS cafe_reservations (
+ id serial PRIMARY KEY, uid bigint NOT NULL, desk integer NOT NULL,
+ guests integer NOT NULL, customer text NOT NULL, phone text NOT NULL,
+ slot bigint NOT NULL, until_slot bigint NOT NULL CHECK(until_slot>slot),
+ status text NOT NULL DEFAULT 'Kutilmoqda', created_at timestamptz NOT NULL DEFAULT now(),
+ EXCLUDE USING gist (int4range(desk,desk,'[]') WITH &&, int8range(slot,until_slot) WITH &&)
+ WHERE (status IN ('Kutilmoqda','Tasdiqlandi','Keldi'))
+);
+CREATE INDEX IF NOT EXISTS cafe_res_owner ON cafe_reservations(uid,slot DESC);
