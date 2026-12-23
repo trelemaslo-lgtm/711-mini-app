@@ -356,7 +356,7 @@ function fillTimes(take,initial=false){
  if(initial&&!times.length&&$('datePick').value===today()){
   $('datePick').value=dayOf(nowMin()+1440);return fillTimes(take)
  }
- $('timePick').innerHTML=times.map(n=>`<option value="${n}" ${take&&pickup===n?'selected':''}>${fmtTime(n)}</option>`).join('')||'<option value="">Boshqa kunni tanlang</option>'
+ $('timePick').innerHTML=times.map(n=>`<option value="${n}" ${take&&pickup===n?'selected':''}>${fmtTime(n-from)}</option>`).join('')||'<option value="">Boshqa kunni tanlang</option>'
 }
 function pickupForm(fromCart=false){
  if(!ready||cfg.paused||!policy().take)return show('Olib ketish','<p>Hozircha mavjud emas.</p>')
