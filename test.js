@@ -46,3 +46,23 @@ test('settings, empty catalog and changed delivery fee',()=>{
  assert.equal(api.check(b),undefined)
  assert.equal(api.check({...b,total:63000},fixture,7000).delivery,7000)
 })
+const {defaultPlan,allowed,minutes,validPlan,validBooking}=require('./menu')
+test('Tashkent schedule, closing time and lead time',()=>{
+ const t=minutes('2026-12-23')+540
+ assert.ok(allowed(defaultPlan,t,false,t-15))
+ assert.ok(!allowed(defaultPlan,t,false,t-14))
+ assert.ok(!allowed(defaultPlan,t,true,t-29))
+ assert.ok(allowed(defaultPlan,t+30,true,t))
+ assert.ok(!allowed(defaultPlan,t+720,false,t))
+ assert.ok(!allowed({...defaultPlan,take:false},t+45,true,t))
+})
+test('table capacity and duplicate tables',()=>{
+ const slot=minutes('2026-12-24')+600
+ const p={...defaultPlan,tables:[{id:4,seats:2}]}
+ const data={customer:'Demo',phone:'+998000000000',slot,desk:4,guests:2}
+ assert.ok(validPlan(p))
+ assert.ok(!validPlan({...p,tables:p.tables.concat(p.tables)}))
+ assert.ok(validBooking(p,data,slot-60))
+ assert.ok(!validBooking(p,{...data,guests:3},slot-60))
+ assert.ok(!validBooking(p,{...data,desk:2},slot-60))
+})
