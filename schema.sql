@@ -5,3 +5,13 @@ CREATE TABLE IF NOT EXISTS cafe_orders (
  UNIQUE(uid,request_id)
 );
 CREATE INDEX IF NOT EXISTS cafe_by_user ON cafe_orders(uid,id DESC);
+CREATE TABLE IF NOT EXISTS cafe_menu (
+ id serial PRIMARY KEY,
+ name varchar(70) NOT NULL CHECK(length(trim(name))>0),
+ category varchar(35) NOT NULL CHECK(length(trim(category))>0),
+ portion varchar(40) NOT NULL DEFAULT '',
+ price integer NOT NULL CHECK(price BETWEEN 1 AND 100000000),
+ active boolean NOT NULL DEFAULT true,
+ icon smallint NOT NULL DEFAULT 0 CHECK(icon BETWEEN 0 AND 7),
+ revision integer NOT NULL DEFAULT 1
+);
