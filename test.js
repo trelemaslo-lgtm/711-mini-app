@@ -24,3 +24,15 @@ test('verified Telegram user, tampering, expiry',()=>{
  assert.equal(identity(raw,'wrong'),null)
  assert.equal(identity(sign(1),'test'),null)
 })
+const {validProduct}=require('./server')
+test('menu product validation',()=>{
+ const p={name:'Osh',category:'Taomlar',portion:'300 g',price:35000,active:true,icon:0}
+ assert.ok(validProduct(p))
+ assert.ok(validProduct({...p,id:3,revision:1,active:false}))
+ for(const patch of [{name:' '},{price:0},{price:-1},{price:2.5},{category:''},{id:2},{active:'false'}])assert.ok(!validProduct({...p,...patch}))
+})
+test('order uses updated menu price',()=>{
+ const order={...b,cart:[1],total:50000}
+ assert.equal(check(order,[['Osh','','',35000]]).total,50000)
+ assert.ok(!check(order,[['Osh','','',40000]]))
+})
