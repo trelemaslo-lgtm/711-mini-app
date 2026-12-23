@@ -24,4 +24,20 @@ function validBooking(p,b,now=nowMin()){
  return !!b&&allowed(p,b.slot,false,now)&&p.tables.some(t=>t.id===b.desk&&integer(b.guests,1,t.seats))&&
  typeof b.customer==='string'&&b.customer.trim().length>0&&b.customer.length<=60&&typeof b.phone==='string'&&/^\+998\d{9}$/.test(b.phone)
 }
-if(typeof module!=='undefined')module.exports={menu,modes,states,defaultPlan,resStates,validPlan,allowed,validBooking,nowMin,dayOf,minutes}
+function prepPlan(plan,rows,quantities){
+ return {...plan,prep:rows.reduce((n,p,i)=>quantities[i]?Math.max(n,p.prep_minutes||0):n,plan.prep)}
+}
+function repeatPreview(items,rows,cart){
+ const quantities=cart.slice(),missing=[],repriced=[],limited=[]
+ let added=0
+ for(const item of items){
+  const i=item.id!=null?rows.findIndex(p=>p.id===item.id):rows.findIndex(p=>p.name===item.name)
+  if(i<0||(item.id==null&&rows.filter(p=>p.name===item.name).length!==1)){missing.push(item.name);continue}
+  const q=Math.min(item.n,20-quantities[i])
+  if(q<item.n)limited.push(item.name)
+  if(q>0&&item.price!=null&&item.price!==rows[i].price)repriced.push(rows[i].name)
+  quantities[i]+=q;added+=q
+ }
+ return {quantities,missing,repriced,limited,added}
+}
+if(typeof module!=='undefined')module.exports={prepPlan,repeatPreview,menu,modes,states,defaultPlan,resStates,validPlan,allowed,validBooking,nowMin,dayOf,minutes}
