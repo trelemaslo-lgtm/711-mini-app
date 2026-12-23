@@ -1,5 +1,5 @@
 <!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sezon Cafe</title>
+<title>Sezon Cafe</title><link rel="preload" as="image" href="/icons-v1.webp">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#143e36;--muted:#43635c;--glass:#ffffff61;--edge:#ffffffdb;--field:#ffffff82;--accent:#135a47;--shadow:#174a3617;--base:#e5f1e8;--green:#84c8a1;--blue:#b5daef;--gold:#ffe0a5;--leaf:#28684f}
@@ -251,6 +251,66 @@ button{touch-action:manipulation}
 @media(max-width:370px){#staff .labelIcon{display:none}#staff{font-size:12px;padding:9px}header strong{font-size:19px}#heart{width:39px;height:39px;padding:7px}header img{width:42px;height:42px}}
 @media(max-width:340px){#panel .tools{grid-template-columns:1fr}#panel .tools button{min-height:54px}#modes button{gap:2px}#modes button svg{width:13px}}
 @supports (-webkit-touch-callout:none){input,select{font-size:16px}#panel input[type=date]{-webkit-appearance:none}}
+.clay{display:inline-block;flex:none;vertical-align:middle;width:var(--size);height:var(--size);background:url(/icons-v1.webp) var(--x) var(--y)/800% 600% no-repeat;filter:drop-shadow(0 2px 2px #123c3821);pointer-events:none;transition:transform .36s var(--spring)}
+button:active .clay{transform:rotate(-7deg) scale(.88)}
+footer button .clay{--size:33px!important}footer button{padding:5px 0;gap:1px}footer button.active .clay{transform:translateY(-2px) scale(1.12)}
+#count{top:0;left:61%}
+#heart,#refresh,#back,#toMenu{padding:5px}
+#heart .clay,#refresh .clay,#back .clay,#toMenu .clay{--size:31px!important}
+#shortcuts button{min-height:143px;padding:17px 15px;justify-content:flex-end;align-items:flex-start;gap:2px}
+#shortcuts button .emblem{background:none;box-shadow:none;border:none;padding:0;margin:0;position:absolute;left:8px;top:6px}
+#shortcuts button .emblem .clay{--size:73px!important;filter:drop-shadow(0 6px 6px #39291b33)}
+#shortcuts button .arrow{background:#fffa;padding:3px;display:grid;top:12px;right:12px}
+#shortcuts button .arrow .clay{--size:22px!important}
+#shortcuts button:after{inset:-40% -25% 20% 28%}
+#shortcuts button span{opacity:1}
+#shortcuts .reserve{background:linear-gradient(125deg,#095346,#3c9980)}
+#shortcuts .take{background:linear-gradient(125deg,#ffe3b2,#ffc26d)}
+#modes .clay{--size:26px!important}#modes button{padding:8px 0;gap:3px}
+#panel label .labelIcon{vertical-align:middle;margin-right:4px}
+#panel .tile,.tile{box-shadow:none!important;background:none!important;width:43px;height:43px}
+.tile .clay{--size:41px!important}
+#panel .tools .tile{width:35px;height:35px}
+#panel .tools .tile .clay{--size:35px!important}
+#panel .emptyPage .tile .clay{--size:83px!important}
+.swatch .clay{--size:36px!important}
+#searchBar>.clay{position:absolute;left:12px}
+#panel .badge .clay{margin-right:1px}
+.pic .clay,.heroFood>.clay{width:min(88%,145px);height:auto;aspect-ratio:1;filter:drop-shadow(0 9px 7px #142d3933)}
+.pic{padding:0}.pic:before{display:none}
+#grid article .fav{display:grid;place-items:center;padding:5px;top:14px;right:14px}
+.fav:not(.on) .clay{--x:100%!important;--y:100%!important}
+.openFood:not(.active){display:block;text-align:left;background:none!important;box-shadow:none!important;border:0;padding:0;width:100%;cursor:pointer;overflow:hidden;border-radius:16px 16px 0 0}
+.openFood strong{display:block;font-size:17px;padding:0 4px}
+.openFood .pic{display:grid}
+article small{min-height:16px;font-weight:450}
+#panel .line .clay:not(.labelIcon){--size:43px!important}
+#panel .line .step{flex-wrap:nowrap}
+#panel .step .labelIcon{margin:0}
+.heroFood{display:grid;place-items:center;border-radius:30px;overflow:hidden;background:linear-gradient(135deg,#ffedc6,#d5ebcb);min-height:205px;position:relative}
+.heroFood .food{margin:0;max-height:330px;aspect-ratio:1.5;border-radius:0}
+.heroFood .fav{position:absolute;right:16px;top:16px;display:grid}
+.heroFood>.clay{width:176px}
+#panel .featureTitle{font-size:27px;line-height:1.2;letter-spacing:-.8px}
+#panel .tags{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.tags span:not(.clay){border-radius:20px;background:var(--surface);padding:5px 10px;font-size:13px}
+#panel .featurePrice{font-size:21px;font-weight:740}
+#panel .featureActions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.step .clay{margin:0!important}
+#panel .iconPicker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+#panel .iconPicker button{padding:5px;display:grid;place-items:center}
+.iconPicker .clay{--size:48px!important}
+#panel .repeatRow{display:flex;align-items:center;gap:10px}
+#panel .repeatRow .clay{--size:42px!important}
+@media(prefers-reduced-motion:no-preference){
+ #shortcuts .emblem .clay{animation:drift 6s ease-in-out infinite}
+ #shortcuts .take .emblem .clay{animation-delay:-3s}
+ .heroFood>.clay{animation:lift .4s var(--spring)}
+ #refresh:disabled .clay{animation:spin 1.2s linear infinite}
+}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-3px) rotate(4deg)}}
+@media(max-width:400px){#modes button{font-size:11.5px;gap:1px}#modes .clay{--size:21px!important}#panel .line>.clay:not(.labelIcon){display:none}#panel .tools button{flex-direction:column;align-items:start;gap:3px}#shortcuts button{padding:14px 11px}}
+@media(max-width:340px){#modes button{flex-direction:column}#shortcuts button .emblem .clay{--size:58px!important}#shortcuts button .arrow{right:7px}#panel .iconPicker button .clay{--size:35px!important}}
 </style>
 <script src="menu.js"></script>
 <div id="sky" aria-hidden="true"><svg viewBox="0 0 370 420" fill="currentColor"><path d="M370 420Q340 160 35 50Q330 150 370 420M335 302Q170 295 129 193Q258 184 335 302M272 205Q289 93 193 14Q166 111 272 205M181 123Q68 151 2 69Q94 48 181 123M358 365Q394 243 337 147Q274 237 358 365M348 371Q207 308 108 352Q201 426 348 371"/></svg></div>
@@ -275,51 +335,14 @@ button{touch-action:manipulation}
 const $=s=>document.getElementById(s),money=n=>n.toLocaleString('ru-RU')+' so‘m',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const cart=menu.map(()=>0),sheet=$('page'),panel=$('panel')
 let cat='Barchasi',mode=modes[0],cfg={fee:15000},tg,requestKey,latest=0
-const symbols=[
-'M3 3v6q0 3 3 3t3-3V3M6 3v18M19 21V3q-6 5-5 11h5',
-'M3 8h18l-2 13H5L3 8ZM8 10V6a4 4 0 1 1 8 0v4',
-'M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2ZM9 9h6M9 14h5',
-'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2c0-7 16-7 16 0v2Z',
-'M4 6h8m4 0h4M4 12h3m4 0h9M4 18h9m4 0h3M16 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM11 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM17 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
-'M12 21C8 17 2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-6 9-10 13Z',
-'M20 10a8 8 0 1 0-1 7M20 4v6h-6']
-function icon(i,w=22){return `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${symbols[i]}"/></svg>`}
+const slots={check:23,search:24,close:25,plus:14,minus:26,info:27,person:3,people:28,cash:29,grid:30,copy:31,eye:32,hidden:33,scale:34,dish:35,cup:36,tea:37,cake:38,burger:39,pizza:40,salad:41,juice:42,sun:43,moon:44,auto:45,bag:1,next:46,back:15,refresh:6}
+function icon(key,w=22,label=false){
+ const i=typeof key==='number'?key:slots[key]??27
+ return `<span aria-hidden="true" class="clay${label?' labelIcon':''} ic${i}" style="--size:${Math.max(23,w)}px;--x:${i%8*100/7}%;--y:${Math.floor(i/8)*20}%"></span>`
+}
+function glyph(key,w=19){return icon(key,w,true)}
 $('sky').append($('sky').firstElementChild.cloneNode(true))
 $('heart').innerHTML=icon(5);$('refresh').innerHTML=icon(6)
-const glyphs={
- check:'M9 12l2 2 5-5M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z',
- search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
- close:'M8 8l8 8m0-8-8 8M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z',
- plus:'M5 12h14M12 5v14',minus:'M5 12h14',
- info:'M12 11v5m0-9v.3M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z',
- person:'M15 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM5 21v-2a7 5 0 0 1 14 0v2',
- people:'M13 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM2 20v-1a7 5 0 0 1 14 0v1M17 5q5 3 0 6m1 4q4 1 4 5',
- cash:'M2 5h20v14H2ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM5 12h.5M18.5 12h.5',
- grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
- copy:'M8 8h12v13H8zM4 16V3h11',
- eye:'M2 12q10-15 20 0-10 15-20 0ZM15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z',
- hidden:'M3 3l18 18M6 7q-3 2-4 5 4 7 12 7M10 5q8-1 12 7l-2 3M9 10q-1 5 4 5',
- scale:'M4 5h16v15H4zM8 10q4-4 8 0m-4 3 2-4',
- dish:'M2 17h20M5 17a7 8 0 0 1 14 0M12 9V6m-2 0h4M5 20h14',
- cup:'M3 9h14v5q0 5-5 5H8q-5 0-5-5zM17 10h2a3 3 0 0 1 0 6h-2M5 22h13M7 6q2-1 0-4m6 4q2-1 0-4',
- tea:'M3 12q1 8 9 8t9-8ZM7 22h10M10 10q0-7 9-8-1 7-9 8Zm0 0L7 6',
- cake:'M3 11h18v10H3zM3 14q3 5 6 0 3 5 6 0 3 5 6 0M12 11V7m0 0q-4-1 0-5 4 4 0 5',
- burger:'M3 10a9 7 0 0 1 18 0ZM3 14h18M3 17h18q0 4-4 4H7q-4 0-4-4M8 7h.1M13 5h.1M16 7h.1',
- pizza:'M3 6q9-7 18 0l-9 16ZM5 9q7-5 14 0M10 12h.2M13 15h.2M14 10h.2',
- salad:'M2 12h20q-2 9-10 9T2 12ZM5 12Q1 4 8 6q3-7 7 0 9-2 4 6M9 8l2 4m5-4-2 4',
- juice:'M5 7h14l-2 14H7ZM4 7h16M13 7l2-5h5M6 12q3-2 6 0t6 0',
- sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1m0-14-1 1M6 18l-1 1',
- moon:'M20 14a9 9 0 1 1-10-11 8 8 0 0 0 10 11Z',
- auto:'M12 3v18m9-9a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z',
- bag:'M5 8h14l1 13H4L5 8Zm3 1V6a4 4 0 0 1 8 0v3',
- next:'M9 5l7 7-7 7',
- back:'M15 5l-7 7 7 7',
- refresh:'M20 9a8 8 0 1 0-1 8m1-13v6h-6'
-}
-function glyph(k,w=19){
- const d=typeof k==='number'?symbols[k]:glyphs[k]
- return '<svg class="labelIcon" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
-}
 const foodSymbols=['dish','cup','tea','cake','burger','pizza','salad','juice']
 function foodIcon(n){return glyph(foodSymbols[n]||'dish',56)}
 const motionQuery=matchMedia('(prefers-reduced-motion: reduce)')
@@ -342,15 +365,15 @@ function toast(message){
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.hidden=true,1900)
 }
 function decorate(){
- const labels={phone:16,tel:16,guestPhone:16,display:'person',customer:'person',guestName:'person',guests:'people',datePick:7,timePick:11,mode:'grid',preferred:'grid',address:17,addr:17,table:9,name:'dish',portion:'scale',price:'cash',category:'grid',contact:16,hours:11,fee:'cash',locationField:17,prep:11,opens:11,closes:11,duration:11,filterDay:7,icon:21}
+ const labels={note:18,description:2,prep_minutes:11,phone:16,tel:16,guestPhone:16,display:'person',customer:'person',guestName:'person',guests:'people',datePick:7,timePick:11,mode:'grid',preferred:'grid',address:17,addr:17,table:9,name:'dish',portion:'scale',price:'cash',category:'grid',contact:16,hours:11,fee:'cash',locationField:17,prep:11,opens:11,closes:11,duration:11,filterDay:7,icon:21}
  for(const l of panel.querySelectorAll('label:not([data-symbol])')){
   const k=labels[l.querySelector('input,select')?.id]
   if(k===undefined)continue
   l.dataset.symbol='1';l.insertAdjacentHTML('afterbegin',glyph(k,17))
  }
- const keys=[[/^Saqlash/,'check'],[/^Tahrirlash/,18],[/^Nusxa/,'copy'],[/^Yashirish/,'hidden'],[/^Ko‘rsatish/,'eye'],[/^Yangilash/,'refresh'],[/^Bekor|^Rasmni olib/,'close'],[/^Yangi bron|^Bronlarim|^Bronni|^Bron so‘rov/ ,7],[/^Orqaga|^← Admin/,'back'],[/^Savatga/,'bag'],[/^Buyurtma/,2],[/^Vaqtni/,11],[/^Sinab|^Tasdiq|^Yakunlash|^Keldi/,'check'],[/^Admin paneli/,4],[/^Menyuga/,0],[/^\+ /,'plus']]
+ const keys=[[/^Olib tashlash/,'close'],[/^Kun bo‘yicha/,7],[/^Yangi mahsulot/,14],[/^Saqlash/,'check'],[/^Tahrirlash/,18],[/^Nusxa/,'copy'],[/^Yashirish/,'hidden'],[/^Ko‘rsatish/,'eye'],[/^Yangilash/,'refresh'],[/^Bekor|^Rasmni olib/,'close'],[/^Yangi bron|^Bronlarim|^Bronni|^Bron so‘rov/ ,7],[/^Orqaga|^← Admin/,'back'],[/^Savatga/,'bag'],[/^Buyurtma/,2],[/^Vaqtni/,11],[/^Sinab|^Tasdiq|^Yakunlash|^Keldi/,'check'],[/^Admin paneli/,4],[/^Menyuga/,0],[/^\+ /,'plus']]
  for(const b of panel.querySelectorAll('button:not(.step button,.tools button,.quick button)')){
-  if(b.querySelector('svg'))continue
+  if(b.querySelector('svg,.clay'))continue
   const k=keys.find(([re])=>re.test(b.textContent.trim()))?.[1]
   if(k===undefined)continue
   b.textContent=b.textContent.replace(/^[+←] | [→↻]$/g,'')
@@ -370,7 +393,11 @@ function refreshStep(i){
 function adjustCart(i,n){
  const was=cart[i]
  cart[i]=Math.min(20,Math.max(0,was+n));if(cart[i]===was)return
- requestKey=null;refreshStep(i);updateCount()
+ requestKey=null;refreshStep(i);updateCount();detailRefresh(i)
+ if(pickup&&!allowed(pickupPolicy(),pickup,true)){
+  pickup=0;$('when').textContent='Olib ketish vaqtini tanlang'
+  if(pageName==='Savat'&&mode===modes[1]){pickupForm(true);return}
+ }
  if(!sheet.hidden&&pageName==='Savat'){
   const line=$('line-'+i)
   if(!cart[i]||!line)basket()
@@ -407,7 +434,7 @@ function tab(i){
  tabbing=true;try{[null,basket,historyView,profile,preferences][i]()}finally{tabbing=false}
 }
 mark(0)
-const icons=['🍽️','☕','🍵','🍰','🍔','🍕','🥗','🥤']
+const icons=['Taom','Qahva','Choy','Desert','Burger','Pitsa','Salat','Ichimlik']
 let prefs={fav:[]},products=[],ready=false
 function readPrefs(){
  try{prefs=JSON.parse(localStorage.getItem('sezon-'+(cfg.uid||'guest'))||'{}')}catch{prefs={}}
@@ -537,21 +564,21 @@ function toggleFav(i){
  prefs.fav=prefs.fav.includes(id)?prefs.fav.filter(n=>n!==id):[...prefs.fav,id]
  const kept=prefs.fav.includes(id)
  const btn=$('grid').querySelector('[data-index="'+i+'"] .fav')
- if(btn){btn.classList.toggle('on',kept);btn.setAttribute('aria-pressed',kept);pop(btn.querySelector('svg'))}
+ if(btn){btn.classList.toggle('on',kept);btn.setAttribute('aria-pressed',kept);pop(btn.querySelector('svg,.clay'))}
  if(!savePrefs())toast('Qurilmada saqlash bloklangan')
  else toast(kept?'Sevimlilarga qo‘shildi':'Sevimlilardan olib tashlandi')
  if(!sheet.hidden&&pageName==='Sevimlilar')favorites()
 }
 function favorites(){
- show('Sevimlilar',products.map((p,i)=>prefs.fav.includes(p.id)?`<div class="box">${photoTag(p,true)}<b>${esc(p.name)}</b><small>${money(p.price)}</small><div class="row"><button onclick="toggleFav(${i})">Olib tashlash</button><button class="active" onclick="openMenu();add(${i},1)">+ Savatga</button></div></div>`:'').join('')||emptyPage(5,'Sevimlilar bo‘sh','Mahsulotdagi yurakchani bossangiz, u shu yerda saqlanadi.'))
+ show('Sevimlilar',products.map((p,i)=>prefs.fav.includes(p.id)?`<div class="box">${photoTag(p,true)||foodIcon(p.icon)}<b>${esc(p.name)}</b><small>${money(p.price)}</small><div class="row"><button onclick="toggleFav(${i})">Olib tashlash</button><button class="active" onclick="openMenu();add(${i},1)">+ Savatga</button></div></div>`:'').join('')||emptyPage(5,'Sevimlilar bo‘sh','Mahsulotdagi yurakchani bossangiz, u shu yerda saqlanadi.'))
 }
 function pick(i){if(i===1)return pickupForm();mode=modes[i];requestKey=null;draw()}
 function draw(){
  $('modes').style.setProperty('--ix',Math.max(0,modes.indexOf(mode)))
  $('modes').innerHTML=modes.map((m,i)=>`<button class="${m===mode?'active':''}" aria-pressed="${mode===m}" onclick="pick(${i})">${icon([9,8,10][i],17)}${m}</button>`).join('')
  $('when').hidden=mode!==modes[1]
- if(pickup&&!allowed(policy(),pickup,true))pickup=0
- $('when').textContent=pickup?'Olib ketish · '+stamp(pickup)+' ✎':'Olib ketish vaqtini tanlang'
+ if(pickup&&!allowed(pickupPolicy(),pickup,true))pickup=0
+ $('when').innerHTML=icon(11)+(pickup?' Olib ketish · '+stamp(pickup)+' '+icon(18):' Olib ketish vaqtini tanlang')
  const has=!!menu.length
  $('empty').hidden=has||!ready;$('first').hidden=!cfg.admin;$('searchBar').hidden=$('cats').hidden=!has
  $('emptyText').textContent=cfg.admin?'Sotuvda mahsulot yo‘q. Admin panelida menyuni boshqaring.':'Taomlar qo‘shilgach, ularni shu yerda ko‘rasiz.'
@@ -560,7 +587,7 @@ function draw(){
  $('cats').innerHTML=has?['Barchasi',...new Set(menu.map(p=>p[1]))].map(x=>`<button class="${cat===x?'active':''}" onclick="cat=this.textContent;draw()">${esc(x)}</button>`).join(''):''
  $('cats').scrollLeft=offset
  const q=$('search').value.toLowerCase().trim()
- $('grid').innerHTML=menu.map(([name,type,size,p],i)=>(cat==='Barchasi'||cat===type)&&(name+' '+type).toLowerCase().includes(q)?`<article data-index="${i}"><button aria-pressed="${prefs.fav.includes(products[i].id)}" aria-label="Sevimlilar" class="fav ${prefs.fav?.includes(products[i].id)?'on':''}" onclick="toggleFav(${i})">${icon(5,17)}</button>${photoTag(products[i])||'<div class="pic">'+foodIcon(menu[i][4])+'</div>'}<h3>${esc(name)}</h3><small>${esc(size)}</small><div class="row"><b>${money(p)}</b>${step(i)}</div></article>`:'').join('')||(has?'Mahsulot topilmadi.':'')
+ $('grid').innerHTML=menu.map(([name,type,size,p],i)=>(cat==='Barchasi'||cat===type)&&(name+' '+type+' '+(products[i].description||'')).toLowerCase().includes(q)?`<article data-index="${i}"><button aria-pressed="${prefs.fav.includes(products[i].id)}" aria-label="Sevimlilar" class="fav ${prefs.fav?.includes(products[i].id)?'on':''}" onclick="toggleFav(${i})">${icon(5,17)}</button><button class="openFood" onclick="detailsPage(${i})">${photoTag(products[i])||'<div class="pic">'+foodIcon(menu[i][4])+'</div>'}<strong>${esc(name)}</strong><small>${esc(size)}${products[i].prep_minutes?' · '+products[i].prep_minutes+' daq.':''}</small></button><div class="row"><b>${money(p)}</b>${step(i)}</div></article>`:'').join('')||(has?'Mahsulot topilmadi.':'')
  updateCount()
  if(ready){
  $('notice').textContent=[cfg.paused?'Buyurtmalar vaqtincha to‘xtatilgan':!cfg.live?'Demo · Buyurtmalar kafega yuborilmaydi':!cfg.verified?'Buyurtma uchun Telegram orqali kiring':'',mode===modes[2]?'Yetkazish '+money(cfg.fee):''].filter(Boolean).join(' · ')
@@ -647,14 +674,15 @@ function linkPhoto(p,source,copy){
 }
 let fields={}
 function basket(){
- if(!subtotal())return show('Savat',emptyPage(1,'Savat bo‘sh','Menyudan mahsulot tanlang.'));if(mode===modes[1]&&!policy().take)return pickOther();if(cfg.paused)return show('Savat','<p>Buyurtmalar vaqtincha to‘xtatilgan.</p>');if(mode===modes[1]&&subtotal()&&!allowed(policy(),pickup,true))return pickupForm(true)
- show('Savat',menu.map(([name,,,p],i)=>cart[i]?`<div class="row line" id="line-${i}">${photoTag(products[i],true)}<div>${esc(name)}<small>${money(p*cart[i])}</small></div>${step(i)}</div>`:'').join('')+`<form id="order"><label>Xizmat turi<select id="mode">${modes.filter(m=>m!==modes[1]||policy().take).map(m=>'<option '+(m===mode?'selected':'')+'>'+m+'</option>').join('')}</select></label>
+ if(!subtotal())return show('Savat',emptyPage(1,'Savat bo‘sh','Menyudan mahsulot tanlang.'));if(mode===modes[1]&&!policy().take)return pickOther();if(cfg.paused)return show('Savat','<p>Buyurtmalar vaqtincha to‘xtatilgan.</p>');if(mode===modes[1]&&subtotal()&&!allowed(pickupPolicy(),pickup,true))return pickupForm(true)
+ show('Savat',menu.map(([name,,,p],i)=>cart[i]?`<div class="row line" id="line-${i}">${photoTag(products[i],true)||foodIcon(products[i].icon)}<div>${esc(name)}<small>${money(p*cart[i])}</small></div>${step(i)}</div>`:'').join('')+`<form id="order"><label>Xizmat turi<select id="mode">${modes.filter(m=>m!==modes[1]||policy().take).map(m=>'<option '+(m===mode?'selected':'')+'>'+m+'</option>').join('')}</select></label>
  ${mode!==modes[0]?'<label>Telefon<input type="tel" id="phone" required placeholder="+998901234567" pattern="[+]998[0-9]{9}"></label>':''}
  ${mode===modes[0]?'<label>Stol raqami<input required id="table" inputmode="numeric" pattern="[1-9][0-9]{0,2}"></label>':mode===modes[2]?'<label>Yetkazish manzili<input required id="address" minlength="5" maxlength="200" placeholder="Ko‘cha, uy, xonadon"></label><p>Yetkazish · '+money(cfg.fee)+'</p>':''}
  ${mode===modes[1]?'<label>Ism<input id="customer" required maxlength="60"></label><p><button type="button" onclick="pickupForm(true)">'+stamp(pickup)+' · O‘zgartirish</button></p>':''}
+ <label>Buyurtmaga izoh (ixtiyoriy)<input id="note" maxlength="240" placeholder="Masalan, piyozsiz"></label>
  <p>To‘lov buyurtmani olganda</p><b id="totalLabel">Jami · ${money(total())}</b><div id="warn" role="alert"></div><button class="primary">${cfg.live?'Buyurtma berish':'Sinab ko‘rish · Demo'}</button></form>`)
  $('mode').onchange=e=>{
-  if(e.target.value===modes[1]&&!allowed(policy(),pickup,true)){pickupForm(true);return}
+  if(e.target.value===modes[1]&&!allowed(pickupPolicy(),pickup,true)){pickupForm(true);return}
   mode=e.target.value;requestKey=null;draw();basket()
  }
  for(const input of panel.querySelectorAll('input')){input.value=fields[input.id]??(input.id==='customer'?prefs.display||'':'');fields[input.id]=input.value;input.oninput=()=>{fields[input.id]=input.value;requestKey=null}}
@@ -672,9 +700,9 @@ async function submitOrder(e){
  e.preventDefault()
  if(sending)return
  if(cfg.live&&!cfg.verified){$('warn').textContent='Buyurtma uchun ilovani Telegram botidan oching.';return}
- if(mode===modes[1]&&!allowed(policy(),pickup,true)){pickup=0;draw();pickupForm(true);return}
+ if(mode===modes[1]&&!allowed(pickupPolicy(),pickup,true)){pickup=0;draw();pickupForm(true);return}
  if(mode===modes[1]&&!fields.customer?.trim()){$('warn').textContent='Ismni kiriting va olib ketish vaqtini yangilang.';return}
- const details={mode,...(mode===modes[1]?{pickup,customer:fields.customer.trim()}:{}),phone:mode===modes[0]?'':fields.phone,place:mode===modes[0]?fields.table:mode===modes[2]?fields.address.trim():'',items:menu.map(([name],i)=>({name,n:cart[i]})).filter(x=>x.n)}
+ const details={mode,note:(fields.note||'').trim(),...(mode===modes[1]?{pickup,customer:fields.customer.trim()}:{}),phone:mode===modes[0]?'':fields.phone,place:mode===modes[0]?fields.table:mode===modes[2]?fields.address.trim():'',items:menu.map(([name,,,price],i)=>({id:products[i].id,name,price,n:cart[i]})).filter(x=>x.n)}
  if(mode===modes[2]&&details.place.length<5){$('warn').textContent='Manzilni to‘liq yozing.';return}
  sending=true;sheet.inert=true
  try{
@@ -696,7 +724,8 @@ async function historyView(staff=false,takeOnly=false){
  const all=cfg.live?await api(staff?'/staff':'/orders'):demo
  const rows=takeOnly?all.filter(r=>r.details.mode===modes[1]).sort((a,b)=>a.details.pickup-b.details.pickup):all
  if(seq!==latest)return
- panel.innerHTML=(staff?'':'<button onclick="myBookings()">Bronlarim →</button>')+(staff?'<button onclick="manage()">← Admin</button><select id="statusFilter" aria-label="Holat"><option value="">Barcha holatlar</option>'+states.map(s=>'<option>'+s+'</option>').join('')+'</select>':'')+'<p><button onclick="historyView('+staff+','+takeOnly+')">Yangilash ↻</button></p>'+(rows.map(({id,status,created_at,total,details:d})=>`<div class="box"><b>#${id} · ${esc(status)}</b><small>${new Date(created_at).toLocaleString('uz-UZ')}</small><p>${d.items.map(x=>esc(x.name)+' × '+x.n).join(', ')}</p>${esc(d.mode)} ${d.pickup?'<p class="badge">'+stamp(d.pickup)+' · '+esc(d.customer)+'</p>':''} ${esc(d.place)} ${esc(d.phone)}<p><b>${money(total)}</b></p>${staff?'<select>'+states.filter(s=>d.mode===modes[2]||s!=='Yo‘lda').map(s=>'<option '+(s===status?'selected':'')+'>'+s+'</option>').join('')+'</select><button class="primary">Saqlash</button>':''}</div>`).join('')||emptyPage(2,'Buyurtmalar hali yo‘q','Buyurtma berganingizdan so‘ng uning holati shu yerda ko‘rinadi.'))
+ panel.innerHTML=(staff?'':'<button onclick="myBookings()">Bronlarim →</button>')+(staff?'<button onclick="manage()">← Admin</button><select id="statusFilter" aria-label="Holat"><option value="">Barcha holatlar</option>'+states.map(s=>'<option>'+s+'</option>').join('')+'</select>':'')+'<p><button onclick="historyView('+staff+','+takeOnly+')">Yangilash ↻</button></p>'+(rows.map(({id,status,created_at,total,details:d})=>`<div class="box"><b>#${id} · ${esc(status)}</b><small>${new Date(created_at).toLocaleString('uz-UZ')}</small><p>${d.items.map(x=>esc(x.name)+' × '+x.n).join(', ')}</p>${esc(d.mode)} ${d.pickup?'<p class="badge">'+stamp(d.pickup)+' · '+esc(d.customer)+'</p>':''} ${esc(d.place)} ${esc(d.phone)}<p><b>${money(total)}</b></p>${d.note?'<p>'+icon(18)+' '+esc(d.note)+'</p>':''}${staff?'<select>'+states.filter(s=>d.mode===modes[2]||s!=='Yo‘lda').map(s=>'<option '+(s===status?'selected':'')+'>'+s+'</option>').join('')+'</select><button class="primary">Saqlash</button>':'<button class="repeatOrder">'+icon(6)+' Qayta buyurtma</button>'}</div>`).join('')||emptyPage(2,'Buyurtmalar hali yo‘q','Buyurtma berganingizdan so‘ng uning holati shu yerda ko‘rinadi.'))
+ if(!staff)panel.querySelectorAll('.repeatOrder').forEach((btn,i)=>btn.onclick=()=>reviewRepeat(rows[i]))
  if(staff)$('statusFilter').onchange=e=>panel.querySelectorAll('.box').forEach((box,i)=>box.hidden=!!e.target.value&&rows[i].status!==e.target.value)
  if(staff)panel.querySelectorAll('.box button').forEach((btn,i)=>btn.onclick=async()=>{btn.disabled=true;try{if(!cfg.live)rows[i].status=btn.previousElementSibling.value;else await api('/staff',{id:rows[i].id,before:rows[i].status,status:btn.previousElementSibling.value});if(seq===latest)historyView(true,takeOnly)}catch{btn.textContent='Saqlanmadi. Ro‘yxatni yangilang.'}})
  }catch(err){if(seq===latest)panel.textContent=err.message}
@@ -705,7 +734,7 @@ function manage(message=''){
  if(!cfg.admin)return
  const n=cfg.products.length,a=products.length
  show('Admin paneli',`<small role="status">${esc(message)}</small>
- <div class="box row"><div>Jami<h2>${n}</h2></div><div>Sotuvda<h2>${a}</h2></div><div>Yashirin<h2>${n-a}</h2></div></div>
+ <div class="box row"><div>${icon(30,32)} Jami<h2>${n}</h2></div><div>${icon(23,32)} Sotuvda<h2>${a}</h2></div><div>${icon(33,32)} Yashirin<h2>${n-a}</h2></div></div>
  <div class="tools">
  <button onclick="myBookings(true)">${tile(7)} Bronlar</button><button onclick="configurePlan()">${tile(9)} Stollar va vaqt</button>
  <button onclick="historyView(true,true)">${tile(8)} Olib ketish</button><button onclick="historyView(true)">${tile(2)} Buyurtmalar</button>
@@ -718,7 +747,7 @@ function manage(message=''){
 }
 function adminList(){
  const q=$('filter').value.toLowerCase().trim(),v=$('availability').selectedIndex
- $('list').innerHTML=cfg.products.map((p,i)=>((v===0||p.active===(v===1))&&(p.name+' '+p.category).toLowerCase().includes(q))?`<div class="box">${p.active?photoTag(p,true):''}<b>${icons[p.icon]} ${esc(p.name)}</b><small>${esc(p.category)} · ${p.active?'Sotuvda':'Yashirilgan'} · ${money(p.price)}</small><div class="row"><button onclick="editProduct(${i})">Tahrirlash</button><button onclick="editProduct(${i},true)">Nusxa</button><button onclick="saveAdmin('/menu',{...cfg.products[${i}],active:${!p.active}})">${p.active?'Yashirish':'Ko‘rsatish'}</button></div></div>`:'').join('')||'<p>Mahsulotlar yo‘q.</p>'
+ $('list').innerHTML=cfg.products.map((p,i)=>((v===0||p.active===(v===1))&&(p.name+' '+p.category).toLowerCase().includes(q))?`<div class="box">${p.active?photoTag(p,true):''}<b>${foodIcon(p.icon)} ${esc(p.name)}</b><small>${esc(p.category)} · ${p.active?'Sotuvda':'Yashirilgan'} · ${money(p.price)}</small><div class="row"><button onclick="editProduct(${i})">Tahrirlash</button><button onclick="editProduct(${i},true)">Nusxa</button><button onclick="saveAdmin('/menu',{...cfg.products[${i}],active:${!p.active}})">${p.active?'Yashirish':'Ko‘rsatish'}</button></div></div>`:'').join('')||'<p>Mahsulotlar yo‘q.</p>'
 }
 async function saveAdmin(url,data){
  if(sending)return
@@ -752,16 +781,19 @@ function editProduct(i,copy=false){
  <datalist id="types"></datalist>
  <label>Porsiya (ixtiyoriy)<input maxlength="40" id="portion" placeholder="350 g"></label>
  <label>Narx (so‘m)<input required id="price" type="number" inputmode="numeric" min="1" max="100000000" step="1"></label>
- <label>Rasm bo‘lmasa ko‘rinadigan belgi<select id="icon">${icons.map((v,j)=>'<option value="'+j+'">'+v+'</option>').join('')}</select></label>
+ <label>Taom tavsifi<input id="description" maxlength="360" placeholder="Tarkibi va taom haqida"></label>
+ <label>Tayyorlash vaqti (daqiqa)<input type="number" id="prep_minutes" min="0" max="240" step="1" inputmode="numeric"></label>
+ <small>0 bo‘lsa, kafe uchun belgilangan umumiy vaqt qo‘llanadi.</small>
+ <p>Rasm bo‘lmasa ko‘rinadigan 3D belgi</p><input type="hidden" id="foodIconId"><div id="iconPicker" class="iconPicker"></div>
  <label><input type="checkbox" id="active" style="width:auto"> Sotuvda ko‘rsatish</label>
  <p id="warning" role="alert"></p><div class="row"><button type="button" onclick="manage()">Orqaga</button><button id="saveProduct" class="active">Saqlash</button></div></form>`)
- linkPhoto(p,cfg.products[i],copy)
+ linkPhoto(p,cfg.products[i],copy);picker(p.icon)
  for(const v of new Set(cfg.products.map(x=>x.category)))$('types').append(new Option(v,v))
- for(const key of ['name','category','portion','price','icon'])$(key).value=p[key]??''
+ for(const key of ['name','category','portion','price','description','prep_minutes'])$(key).value=p[key]??''
  $('active').checked=p.active
  $('product').onsubmit=async e=>{
   e.preventDefault();if($('saveProduct').disabled||sending)return
-  const data={...p,active:$('active').checked,icon:+$('icon').value,price:+$('price').value}
+  const data={...p,active:$('active').checked,icon:+$('foodIconId').value,description:$('description').value.trim(),prep_minutes:+$('prep_minutes').value,price:+$('price').value}
   for(const k of ['name','category','portion'])data[k]=$(k).value.trim()
   if(!data.name||!data.category||data.category==='Barchasi'){$('warning').textContent='Nom va kategoriyani kiriting. “Barchasi” band.';return}
   const btn=$('saveProduct')
@@ -775,33 +807,58 @@ function editProduct(i,copy=false){
  }
 }
 
-symbols.push(
-'M4 5h16v16H4zM8 3v5m8-5v5M4 10h16M9 15l2 2 4-4',
-'M4 9h16l1 12H3L4 9ZM8 10V7a4 4 0 0 1 8 0v3M9 15q3 4 6 0',
-'M4 8h16v4H4zM6 12v8m12-8v8M2 6v9h4m16-9v9h-4',
-'M2 6h12v12H2zM14 10h5l3 4v4h-8M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
-'M12 3a9 9 0 1 1-9 9 9 9 0 0 1 9-9ZM12 7v5l4 2',
-'M3 20h18M6 16v-4m6 4V4m6 12V8',
-'M5 19 19 5M6 5h13v13',
-'M12 5v14M5 12h14')
-symbols.push(
-'M20 12H4m7-7-7 7 7 7',
-'M7 3H4C2 3 3 11 9 17s13 5 12 2v-3l-5-2-2 2-6-6 2-2Z',
-'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
-'M4 16 16 4l4 4L8 20l-5 1ZM14 6l4 4',
-'M12 2l2 7 7 3-7 2-2 8-2-8-8-2 8-3ZM20 2v5m-2-2h4',
-'M3 20 10 4l7 16M5 15h10M17 8h5M19.5 8v12',
-'M3 5h18v14H3zM3 16l5-5 4 4 4-4 5 5M16 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
-'M12 16V3M7 8l5-5 5 5M4 15v6h16v-6')
+function detailsPage(i){
+ const p=products[i]
+ if(!p)return openMenu()
+ show('Taom haqida',`<section class="heroFood">${photoTag(p)||foodIcon(p.icon)}
+ <button aria-label="Sevimlilar" aria-pressed="${prefs.fav.includes(p.id)}" class="fav ${prefs.fav.includes(p.id)?'on':''}" id="detailFav">${icon(5,27)}</button></section>
+ <div class="surface"><h2 class="featureTitle">${esc(p.name)}</h2>
+ <div class="tags"><span>${glyph('grid')}${esc(p.category)}</span>${p.portion?'<span>'+glyph('scale')+esc(p.portion)+'</span>':''}
+ ${p.prep_minutes?'<span>'+icon(11)+p.prep_minutes+' daqiqa</span>':''}</div>
+ ${p.description?'<p>'+esc(p.description)+'</p>':''}
+ <div class="featureActions"><span class="featurePrice">${money(p.price)}</span><div id="detailStep">${step(i)}</div></div>
+ <button id="detailGo" class="primary" onclick="basket()">${icon(1)} Savatga o‘tish</button>
+ <button id="detailAdd" class="primary" onclick="add(${i},1)">${icon(14)} Savatga qo‘shish</button></div>`)
+ $('detailFav').onclick=()=>{
+  toggleFav(i);$('detailFav').classList.toggle('on',prefs.fav.includes(p.id))
+  $('detailFav').setAttribute('aria-pressed',prefs.fav.includes(p.id));pop($('detailFav').firstElementChild)
+ }
+ detailRefresh(i)
+}
+function detailRefresh(i){
+ if(!$('detailStep'))return
+ $('detailStep').innerHTML=step(i)
+ $('detailStep').hidden=!cart[i];$('detailGo').hidden=!cart[i];$('detailAdd').hidden=!!cart[i]
+ if(cart[i])$('detailGo').innerHTML=icon(1)+' Savat · '+money(subtotal())
+}
+function reviewRepeat(order){
+ const result=repeatPreview(order.details.items,products,cart)
+ const list=products.map((p,i)=>result.quantities[i]>cart[i]?`<div class="line repeatRow">${photoTag(p,true)||foodIcon(p.icon)}<div><b>${esc(p.name)} × ${result.quantities[i]-cart[i]}</b><small>${money(p.price*(result.quantities[i]-cart[i]))}</small></div></div>`:'').join('')
+ const alerts=[['Narxi o‘zgargan',result.repriced],['Mavjud emas',result.missing],['20 dona chegarasi',result.limited]].filter(x=>x[1].length).map(([label,names])=>'<p>'+glyph('info')+label+' — '+names.map(esc).join(', ')+'</p>').join('')
+ const total=result.quantities.reduce((s,n,i)=>s+n*products[i].price,0)
+ show('Qayta buyurtma',`<div class="surface"><h2>Buyurtma #${order.id}</h2>${list}${alerts}
+ ${result.added?`<p>Hozirgi narxlar bo‘yicha savatga ${result.added} dona qo‘shiladi. Xizmat va izohni savatda tekshiring.</p><b>Mahsulotlar jami · ${money(total)}</b><button class="primary" id="repeatAdd">${icon(1)} Savatga qo‘shish</button>`:'<p>Qo‘shish uchun mahsulot yo‘q.</p><button onclick="openMenu()">Menyuga qaytish</button>'}</div>`)
+ parentView=historyView;mark(2)
+ if($('repeatAdd'))$('repeatAdd').onclick=()=>{
+  cart.splice(0,cart.length,...result.quantities);requestKey=null
+  pickup=0;draw();basket()
+ }
+}
+function picker(selected){
+ const node=$('iconPicker')
+ node.innerHTML=foodSymbols.map((key,n)=>`<button type="button" aria-label="${icons[n]}" aria-pressed="${selected===n}" class="${selected===n?'chosen':''}" onclick="picker(${n})">${foodIcon(n)}</button>`).join('')
+ $('foodIconId').value=selected
+}
 $('staff').innerHTML=glyph('grid',16)+' Admin';$('back').innerHTML=glyph('back',24);$('toMenu').innerHTML=icon(0)
 $('shortcuts').innerHTML=[['Stol bron qilish','Sana va mehmonlar','reserve','reserveForm()'],['Olib ketish','Vaqtni tanlash','take','pickupForm()']].map(([label,desc,style,fn],i)=>`<button class="glass ${style}" onclick="${fn}"><span class="emblem">${icon(7+i,24)}</span><span class="arrow">${icon(13,18)}</span><b>${label}</b><span>${desc}</span></button>`).join('')
 let demoBookings=[],pickup=0,slotSeq=0
 const today=()=>dayOf(nowMin())
 const asDate=(s)=>s.split('-').reverse().join('.')
 const policy=()=>cfg.service?.plan||defaultPlan
+const pickupPolicy=()=>prepPlan(policy(),products,cart)
 const desks=()=>policy().tables.length||cfg.live?policy().tables:[{id:1,seats:2},{id:2,seats:4},{id:3,seats:6}]
 function dateTimes(take){
- const start=allowed(policy(),pickup,true)&&take?dayOf(pickup):today()
+ const start=allowed(pickupPolicy(),pickup,true)&&take?dayOf(pickup):today()
  return `<small>Toshkent vaqti · ${fmtTime(policy().open)} – ${fmtTime(policy().close)}</small>
  <label>Sana<input type="date" id="datePick" min="${today()}" max="${dayOf(nowMin()+1440*(take?7:30))}" value="${start}" required></label>
  <label>${take?'Olib ketish vaqti':'Kelish vaqti'}<select id="timePick" required></select></label>`
@@ -809,7 +866,7 @@ function dateTimes(take){
 function fillTimes(take,initial=false){
  const from=minutes($('datePick').value)
  let times=[]
- for(let n=0;n<1440;n+=take?15:30)if(allowed(policy(),from+n,take))times.push(from+n)
+ for(let n=0;n<1440;n+=take?15:30)if(allowed(take?pickupPolicy():policy(),from+n,take))times.push(from+n)
  if(initial&&!times.length&&$('datePick').value===today()){
   $('datePick').value=dayOf(nowMin()+1440);return fillTimes(take)
  }
@@ -818,13 +875,13 @@ function fillTimes(take,initial=false){
 function pickupForm(fromCart=false){
  if(!ready||cfg.paused||!policy().take)return show('Olib ketish','<p>Hozircha mavjud emas.</p>')
  show('Olib ketish',`<form id="pickupFormBox">${dateTimes(true)}
- <p>Tayyorlash uchun kamida ${policy().prep} daqiqa kerak.</p>
+ <p>Tayyorlash uchun kamida ${pickupPolicy().prep} daqiqa kerak.</p>
  <small>${esc(cfg.address||'')} ${!menu.length?'Menyu bo‘sh. Hozir faqat vaqtni tanlash mumkin.':''}</small>
  <button class="primary">${subtotal()?'Savatga o‘tish':'Vaqtni tanlash'}</button></form>`)
- if(fromCart&&pageName==='Olib ketish'&&(mode!==modes[1]||allowed(policy(),pickup,true))){parentView=basket;mark(1)}
+ if(fromCart&&pageName==='Olib ketish'&&(mode!==modes[1]||allowed(pickupPolicy(),pickup,true))){parentView=basket;mark(1)}
  fillTimes(true,true);$('datePick').onchange=()=>fillTimes(true)
  $('pickupFormBox').onsubmit=e=>{
-  e.preventDefault();if(!allowed(policy(),+$('timePick').value,true)){fillTimes(true);toast('Boshqa vaqtni tanlang');return}pickup=+$('timePick').value;mode=modes[1];requestKey=null;draw()
+  e.preventDefault();if(!allowed(pickupPolicy(),+$('timePick').value,true)){fillTimes(true);toast('Boshqa vaqtni tanlang');return}pickup=+$('timePick').value;mode=modes[1];requestKey=null;draw()
   if(subtotal()||fromCart)basket();else{openMenu();toast('Olib ketish · '+stamp(pickup))}
  }
 }
