@@ -38,3 +38,4 @@ CREATE TABLE IF NOT EXISTS cafe_reservations (
  WHERE (status IN ('Kutilmoqda','Tasdiqlandi','Keldi'))
 );
 CREATE INDEX IF NOT EXISTS cafe_res_owner ON cafe_reservations(uid,slot DESC);
+ALTER TABLE cafe_menu ADD COLUMN IF NOT EXISTS photo bytea;
