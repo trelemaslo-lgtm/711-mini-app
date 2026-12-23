@@ -2,7 +2,32 @@ const {createServer}=require('node:http')
 const {readFileSync:read}=require('node:fs')
 const {createHmac,timingSafeEqual}=require('node:crypto')
 const {menu:sampleMenu,modes,states}=require('./menu')
-const {BOT_TOKEN,ADMIN_IDS='',DATABASE_URL,PORT=3000,DELIVERY_FEE='15000',LIVE}=process.env
+const {BOT_TOKEN:rawToken,ADMIN_IDS='',DATABASE_URL,PORT=3000,DELIVERY_FEE='15000',LIVE}=process.env
+const BOT_TOKEN=rawToken?.trim()
+async function verifyBot(){
+ if(!BOT_TOKEN)return
+ const target='https://cafe-711-mini.onrender.com/'
+ async function call(method,body={}){
+  const res=await fetch('https://api.telegram.org/bot'+BOT_TOKEN+'/'+method,{
+   method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(body),signal:AbortSignal.timeout(10000)
+  })
+  const data=await res.json()
+  if(!data.ok)throw Object.assign(new Error(),{telegramCode:data.error_code})
+  return data.result
+ }
+ try{
+  const me=await call('getMe')
+  console.log('Sezon bot verified @'+me.username)
+  let button=await call('getChatMenuButton')
+  if(button.type==='default'&&process.env.RENDER_EXTERNAL_URL?.replace(/\/$/,'')===target.slice(0,-1)){
+   await call('setChatMenuButton',{menu_button:{type:'web_app',text:'Menyu',web_app:{url:target}}})
+   button=await call('getChatMenuButton')
+  }
+  const matches=button.type==='web_app'&&new URL(button.web_app.url).href===target
+  console.log('Sezon menu '+(matches?'verified':'check '+button.type))
+ }catch(err){console.warn('Sezon bot check failed',Number(err.telegramCode)||'connection')}
+}
 const admins=ADMIN_IDS.split(',').map(s=>s.trim()).filter(s=>/^[1-9]\d+$/.test(s))
 const fee=Number(DELIVERY_FEE)
 const live=!!(BOT_TOKEN&&DATABASE_URL&&admins.length&&LIVE==='yes'&&Number.isSafeInteger(fee)&&fee>=0&&fee<=1000000)
@@ -59,6 +84,7 @@ if(require.main===module){
    const uid=identity(req.headers['x-telegram'],BOT_TOKEN),admin=!!uid&&admins.includes(uid)
    const catalog=async(all=false)=>pool?(await pool.query('SELECT * FROM cafe_menu '+(all?'':'WHERE active')+' ORDER BY id')).rows:[]
    if(req.url==='/config'){
+    if(admin)console.log('Sezon admin verified')
     const products=await catalog(admin)
     const sample=!live&&!products.length&&(!pool||!(await pool.query('SELECT 1 FROM cafe_menu LIMIT 1')).rowCount)
     return reply({live,admin,verified:!!uid,fee,products,sample})
@@ -98,7 +124,7 @@ if(require.main===module){
  })
  async function start(){
   if(pool){await pool.query(read('schema.sql','utf8'));console.log('Cafe database ready')}
-  server.listen(PORT,'0.0.0.0')
+  server.listen(PORT,'0.0.0.0',()=>void verifyBot())
  }
  start().catch(e=>{console.error('Startup error',e.code);process.exit(1)})
 }
