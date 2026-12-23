@@ -1,7 +1,7 @@
 const {createServer}=require('node:http')
 const {readFileSync:read}=require('node:fs')
 const {createHmac,timingSafeEqual}=require('node:crypto')
-const {modes,states,defaultPlan,resStates,validPlan,allowed,validBooking,nowMin,dayOf,minutes}=require('./menu')
+const {prepPlan,modes,states,defaultPlan,resStates,validPlan,allowed,validBooking,nowMin,dayOf,minutes}=require('./menu')
 const {BOT_TOKEN:rawToken,ADMIN_IDS='',DATABASE_URL,PORT=3000,DELIVERY_FEE='15000',LIVE}=process.env
 const BOT_TOKEN=rawToken?.trim()
 async function verifyBot(){
@@ -59,7 +59,7 @@ function photoBytes(value){
 function validProduct(p){
  const field=(v,min,max)=>typeof v==='string'&&v.trim().length>=min&&v.length<=max&&!/[\x00-\x1f]/.test(v)
  return !!p&&field(p.name,1,70)&&field(p.category,1,35)&&p.category.trim()!=='Barchasi'&&
- field(p.portion,0,40)&&Number.isInteger(p.price)&&p.price>=1&&p.price<=100000000&&
+ field(p.portion,0,40)&&field(p.description??'',0,360)&&Number.isInteger(p.prep_minutes??0)&&(p.prep_minutes??0)>=0&&(p.prep_minutes??0)<=240&&Number.isInteger(p.price)&&p.price>=1&&p.price<=100000000&&
  Number.isInteger(p.icon)&&p.icon>=0&&p.icon<8&&typeof p.active==='boolean'&&
  (p.id===undefined||[p.id,p.revision].every(v=>Number.isSafeInteger(v)&&v>0&&v<=2147483647))
 }
@@ -68,21 +68,23 @@ function validSettings(b){
  Number.isInteger(b.revision)&&b.revision>0&&Object.entries({hours:80,address:180,contact:40}).every(([k,n])=>typeof b[k]==='string'&&b[k].length<=n&&!/[\x00-\x1f]/.test(b[k]))
 }
 function check(b,menu=[],deliveryFee=fee){
+ if(b.note!==undefined&&(typeof b.note!=='string'||b.note.length>240||/[\x00-\x1f]/.test(b.note)))return
  if(!modes.includes(b.mode)||!Array.isArray(b.cart)||b.cart.length!==menu.length||
  !b.cart.every(n=>Number.isInteger(n)&&n>=0&&n<=20)||!b.cart.some(Boolean)||
  !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(String(b.key)))return
  const phone=String(b.phone||'').replace(/[ ()-]/g,''),place=String(b.place||'').trim()
  if(b.mode===modes[0]?!/^[1-9]\d{0,2}$/.test(place):!/^\+998\d{9}$/.test(phone))return
  if(b.mode===modes[2]&&(place.length<5||place.length>200))return
- const items=menu.map(([name,,,price],i)=>({name,price,n:b.cart[i]})).filter(x=>x.n)
+ const items=menu.map(([name,,,price,id],i)=>({id,name,price,n:b.cart[i]})).filter(x=>x.n)
  const delivery=b.mode===modes[2]?deliveryFee:0
  const total=items.reduce((a,x)=>a+x.price*x.n,delivery)
  if(total>2147483647||total!==b.total)return
- return {items,delivery,mode:b.mode,phone:b.mode===modes[0]?'':phone,place:b.mode===modes[1]?'':place,total}
+ return {items,note:b.note?.trim()||'',delivery,mode:b.mode,phone:b.mode===modes[0]?'':phone,place:b.mode===modes[1]?'':place,total}
 }
 module.exports={photoBytes,validSettings,identity,check,validProduct}
 if(require.main===module){
  const pool=DATABASE_URL?new(require('pg').Pool)({connectionString:DATABASE_URL,max:4,connectionTimeoutMillis:10000}):null
+ const art=Buffer.from(read('icons.b64','utf8'),'base64')
  const html=read('index.html','utf8').replace('<script src="menu.js"></script>',()=>'<script>'+read('menu.js','utf8')+'</script>')
  const settings=async()=>pool?(await pool.query('SELECT fee,paused,hours,address,contact,revision FROM cafe_settings WHERE singleton')).rows[0]:{fee,paused:false,hours:'',address:'',contact:'',revision:1}
  const service=async()=>pool?(await pool.query('SELECT plan,revision FROM cafe_service WHERE singleton')).rows[0]:{plan:defaultPlan,revision:1}
@@ -91,6 +93,9 @@ if(require.main===module){
  const server=createServer(async(req,res)=>{
   const reply=(data,status=200)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data))}
   try{
+   if(req.url==='/icons-v1.webp'){
+    res.writeHead(200,{'Content-Type':'image/webp','Cache-Control':'public,max-age=604800','Content-Length':art.length});return res.end(art)
+   }
    if(req.url==='/health')return reply({ok:true})
    if(req.url==='/'||req.url.startsWith('/?')){
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'})
@@ -104,7 +109,7 @@ if(require.main===module){
     res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'private, max-age=300','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"})
     return res.end(rows[0].photo)
    }
-   const catalog=async(all=false)=>pool?(await pool.query('SELECT id,name,category,portion,price,active,icon,revision,(photo IS NOT NULL) AS has_photo FROM cafe_menu '+(all?'':'WHERE active')+' ORDER BY id')).rows:[]
+   const catalog=async(all=false)=>pool?(await pool.query('SELECT id,name,category,portion,price,active,icon,revision,description,prep_minutes,(photo IS NOT NULL) AS has_photo FROM cafe_menu '+(all?'':'WHERE active')+' ORDER BY id')).rows:[]
    if(req.url==='/config'){
     if(admin)console.log('Sezon admin verified')
     const products=await catalog(admin)
@@ -176,8 +181,8 @@ if(require.main===module){
     if(photo===false)return reply({},400)
     const values=[b.name.trim(),b.category.trim(),b.portion.trim(),b.price,b.active,b.icon]
     const result=b.id===undefined?
-     await pool.query('INSERT INTO cafe_menu(name,category,portion,price,active,icon,photo) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING id',[...values,photo]):
-     await pool.query('UPDATE cafe_menu SET name=$1,category=$2,portion=$3,price=$4,active=$5,icon=$6,photo=CASE WHEN $9::boolean THEN $10::bytea ELSE photo END,revision=revision+1 WHERE id=$7 AND revision=$8 RETURNING id',[...values,b.id,b.revision,b.photo!==undefined,photo])
+     await pool.query('INSERT INTO cafe_menu(name,category,portion,price,active,icon,photo,description,prep_minutes) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id',[...values,photo,(b.description||'').trim(),b.prep_minutes||0]):
+     await pool.query('UPDATE cafe_menu SET name=$1,category=$2,portion=$3,price=$4,active=$5,icon=$6,photo=CASE WHEN $9::boolean THEN $10::bytea ELSE photo END,description=coalesce($11,description),prep_minutes=coalesce($12,prep_minutes),revision=revision+1 WHERE id=$7 AND revision=$8 RETURNING id',[...values,b.id,b.revision,b.photo!==undefined,photo,b.description?.trim(),b.prep_minutes])
     return reply(result.rows[0]||{},result.rowCount?200:409)
    }
    if(req.url==='/staff'&&admin&&states.includes(b?.status)&&/^\d+$/.test(b.id)){
@@ -189,11 +194,11 @@ if(require.main===module){
    if(options.paused||b.settingsRevision!==options.revision)return reply({},409)
    const rows=await catalog()
    if(b.version!==rows.map(p=>p.id+'.'+p.revision).join(','))return reply({},409)
-   const d=check(b,rows.map(p=>[p.name,p.category,p.portion,p.price]),options.fee)
+   const d=check(b,rows.map(p=>[p.name,p.category,p.portion,p.price,p.id]),options.fee)
    if(req.url!=='/orders'||!d)return reply({},400)
    if(d.mode===modes[1]){
     const {plan}=await service()
-    if(!allowed(plan,b.pickup,true)||typeof b.customer!=='string'||!b.customer.trim()||b.customer.length>60)return reply({},409)
+    if(!allowed(prepPlan(plan,rows,b.cart),b.pickup,true)||typeof b.customer!=='string'||!b.customer.trim()||b.customer.length>60)return reply({},409)
     d.pickup=b.pickup;d.customer=b.customer.trim()
    }
    if((recent.get(uid)||0)>=5)return reply({},429)
