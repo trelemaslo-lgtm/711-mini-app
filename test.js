@@ -66,3 +66,9 @@ test('table capacity and duplicate tables',()=>{
  assert.ok(!validBooking(p,{...data,guests:3},slot-60))
  assert.ok(!validBooking(p,{...data,desk:2},slot-60))
 })
+test('photo updates reject invalid formats and enforce size limit',()=>{
+ const {photoBytes}=require('./server')
+ assert.equal(photoBytes(undefined),null)
+ assert.equal(photoBytes(null),null)
+ for(const invalid of ['data:image/svg+xml;base64,AAAA','data:image/jpeg;base64,AA==','http://example.com',{},'x'.repeat(820001)])assert.equal(photoBytes(invalid),false)
+})
