@@ -23,3 +23,8 @@ Bronlar 30 kun oldinga, 30 daqiqa oralig‘ida, kamida 15 daqiqa avval so‘rala
 
 ## Mahsulot rasmi va sahifalar
 Admin → Mahsulot qo‘shish yoki Tahrirlash → Rasm tanlash. JPG, PNG, WebP fayllarini 20 MB gacha tanlang. Brauzer suratni 1280 pikselgacha kichraytiradi. JPEG shaklida 600 KB gacha bo‘lgan rasm Neon bazasida saqlanadi. “Rasmni olib tashlash” tugmasidan keyin Saqlashni bosing. Rasm yo‘q bo‘lsa tanlangan belgi chiqadi. Profil va sozlamalar shu qurilmaga tegishli. Sozlamalar orqali mavzu, animatsiya, matn kattaligi va odatiy xizmat turi tanlanadi.
+
+## 3D ikonkalar va taomlar
+icons.b64 ichida 8 × 6 katakka joylashtirilgan 48 ta 3D ikonkaning WebP tasviri saqlanadi. Server uni /icons-v1.webp manzilidan beradi. Faylni yangilaganda brauzer keshi uchun yo‘l versiyasini ham index.html va server.js ichida yangilang.
+Admin mahsulotni tahrirlashda tavsif, tayyorlash uchun daqiqa va rasm o‘rnidagi belgini tanlaydi. Olib ketish uchun kafe vaqti va tanlangan mahsulotlarning eng uzoq tayyorlash vaqtidan kattasi olinadi.
+Mijoz menyudan mahsulot tafsilotlarini ochadi, savatda izoh qoldiradi. Qayta buyurtma narx va mavjudlikni ko‘rsatadi va tasdiqlanganda mahsulotlarni joriy savatga qo‘shadi. Buyurtmani yuborish alohida bosqich.
