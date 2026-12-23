@@ -1,0 +1,16 @@
+# 711 kafe
+
+Telegram Mini App. Mijoz menyudan tanlaydi, stolda xizmat, olib ketish yoki manzilga yetkazishni belgilaydi. To‘lov buyurtmani olganda. Xodimlar Telegram ichida Xodim tugmasini bosib, Yangilash orqali buyurtmalarni ko‘radi va holatni o‘zgartiradi. Avtomatik bildirishnoma va onlayn to‘lov yo‘q.
+
+## Ishga tushirish
+
+Node.js 20 yoki yuqori. npm install, npm test, npm start. Demo http://localhost:3000 da ochiladi. Demo buyurtmalari sahifa yangilanganda o‘chadi.
+
+Render xizmati https://cafe-711-mini.onrender.com . GitHub main o‘zgarganda Render orqali Manual Deploy → Deploy latest commit tanlang. Neon PostgreSQL uchun DATABASE_URL Render Environment orqali ulanadi. schema.sql ishga tushganda bajariladi.
+
+1. menu.js ichidagi namunaviy narx va nomlarni tasdiqlang. Birinchi sakkiz mahsulotning rasmlari indeksga bog‘langan. index.html dagi kun tanlovini ham moslang.
+2. Telegram @BotFather orqali bot yarating. /setmenubutton orqali botni tanlab yuqoridagi HTTPS manzilni va Menyu nomini kiriting.
+3. Render Environment bo‘limida BOT_TOKEN, ADMIN_IDS (xodimlarning raqamli Telegram ID lari, vergul bilan), DELIVERY_FEE (so‘mda, namuna 15000) kiriting. Token va DATABASE_URL ni kodga joylamang.
+4. Xizmat hududini kelishib oling. Hudud avtomatik tekshirilmaydi. Sinovdan so‘ng LIVE=yes qilib qayta deploy qiling. LIVE olib tashlansa demo ishlaydi. Telegram sessiyasini bir soatdan keyin qayta oching.
+
+Mijozning Telegram ID si, buyurtma tafsilotlari va kerak bo‘lsa telefon va manzili Neon bazasida saqlanadi. Ishga tushirishdan oldin maxfiylik shartlari va ma’lumotni saqlash muddatini belgilang. Hozir avtomatik o‘chirish yo‘q.
