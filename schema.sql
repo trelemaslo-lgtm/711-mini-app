@@ -39,3 +39,5 @@ CREATE TABLE IF NOT EXISTS cafe_reservations (
 );
 CREATE INDEX IF NOT EXISTS cafe_res_owner ON cafe_reservations(uid,slot DESC);
 ALTER TABLE cafe_menu ADD COLUMN IF NOT EXISTS photo bytea;
+ALTER TABLE cafe_menu ADD COLUMN IF NOT EXISTS description varchar(360) NOT NULL DEFAULT '';
+ALTER TABLE cafe_menu ADD COLUMN IF NOT EXISTS prep_minutes integer NOT NULL DEFAULT 0 CHECK(prep_minutes BETWEEN 0 AND 240);
