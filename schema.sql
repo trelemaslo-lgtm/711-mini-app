@@ -15,3 +15,12 @@ CREATE TABLE IF NOT EXISTS cafe_menu (
  icon smallint NOT NULL DEFAULT 0 CHECK(icon BETWEEN 0 AND 7),
  revision integer NOT NULL DEFAULT 1
 );
+CREATE TABLE IF NOT EXISTS cafe_settings (
+ singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton),
+ fee integer NOT NULL CHECK(fee BETWEEN 0 AND 1000000),
+ paused boolean NOT NULL DEFAULT false,
+ hours varchar(80) NOT NULL DEFAULT '',
+ address varchar(180) NOT NULL DEFAULT '',
+ contact varchar(40) NOT NULL DEFAULT '',
+ revision int NOT NULL DEFAULT 1
+);
