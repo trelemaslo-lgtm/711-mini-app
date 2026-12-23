@@ -86,3 +86,29 @@ test('cart quantity, totals and delivery address',()=>{
  assert.equal(check({...b,place:'    '}),undefined)
  assert.equal(check({...b,phone:'+998 90 000-00-00'}).phone,'+998900000000')
 })
+const {repeatPreview,prepPlan}=require('./menu')
+test('notes and stable product references',()=>{
+ const o=check({...b,note:'  Tuzsiz '},[['Osh','','',24000,8],['Choy','','',32000,3]])
+ assert.equal(o.note,'Tuzsiz')
+ assert.equal(o.items[0].id,8)
+ for(const note of [true,'A'.repeat(241),'x\ny'])assert.equal(check({...b,note}),undefined)
+})
+test('repeat uses active items, new prices, quantities and stock limits',()=>{
+ const row={id:4,name:'Osh',price:42000}
+ const old=[{...row,price:40000,n:2},{id:7,name:'Choy',n:2}]
+ const cart=[19]
+ assert.deepEqual(repeatPreview(old,[row],cart),{added:1,quantities:[20],limited:['Osh'],repriced:['Osh'],missing:['Choy']})
+ assert.deepEqual(cart,[19])
+ assert.equal(repeatPreview([{name:'Osh',n:1}],[row,row],[0,0]).added,0)
+})
+test('pickup allows time for longest selected dish only',()=>{
+ const p=prepPlan(defaultPlan,[{prep_minutes:90},{prep_minutes:120}],[2,0])
+ assert.equal(p.prep,90)
+ assert.equal(prepPlan(defaultPlan,[{prep_minutes:10}],[1]).prep,30)
+ assert.equal(defaultPlan.prep,30)
+})
+test('menu descriptions and preparation time validation',()=>{
+ const p={name:'Osh',category:'Milliy',portion:'1',price:35000,active:true,icon:0,description:'Guruch',prep_minutes:45}
+ assert.ok(validProduct(p))
+ for(const patch of [{description:'X'.repeat(361)},{prep_minutes:241},{prep_minutes:-1}])assert.ok(!validProduct({...p,...patch}))
+})
