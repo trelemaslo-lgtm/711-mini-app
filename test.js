@@ -1,11 +1,13 @@
 const test=require('node:test'),assert=require('node:assert/strict')
 const {randomUUID,createHmac}=require('node:crypto')
 process.env.DELIVERY_FEE='15000'
-const {check,identity}=require('./server')
-const b={cart:[1,1,0,0,0,0,0,0],key:randomUUID(),mode:'Yetkazish',phone:'+998900000000',place:'Test 1',total:71000}
+const fixture=[['A','','',24000],['B','','',32000]]
+const check=(b,m=fixture)=>require('./server').check(b,m)
+const {identity}=require('./server')
+const b={cart:[1,1],key:randomUUID(),mode:'Yetkazish',phone:'+998900000000',place:'Test 1',total:71000}
 test('delivery fee and required fields',()=>{
  assert.equal(check(b).total,71000)
- for(const patch of [{total:1},{phone:''},{place:''},{cart:[]},{cart:[-1,1,0,0,0,0,0,0]}])assert.ok(!check({...b,...patch}))
+ for(const patch of [{total:1},{phone:''},{place:''},{cart:[]},{cart:[-1,1]}])assert.ok(!check({...b,...patch}))
 })
 test('table and pickup',()=>{
  assert.equal(check({...b,mode:'Stolda',total:56000,place:'2'}).phone,'')
@@ -35,4 +37,12 @@ test('order uses updated menu price',()=>{
  const order={...b,cart:[1],total:50000}
  assert.equal(check(order,[['Osh','','',35000]]).total,50000)
  assert.ok(!check(order,[['Osh','','',40000]]))
+})
+test('settings, empty catalog and changed delivery fee',()=>{
+ const api=require('./server')
+ const settings={fee:7000,paused:true,revision:1,hours:'',contact:'',address:''}
+ assert.ok(api.validSettings(settings))
+ for(const v of [{fee:-1},{fee:1000001},{paused:'no'},{revision:0},{hours:'x'.repeat(81)}])assert.ok(!api.validSettings({...settings,...v}))
+ assert.equal(api.check(b),undefined)
+ assert.equal(api.check({...b,total:63000},fixture,7000).delivery,7000)
 })
