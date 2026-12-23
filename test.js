@@ -72,3 +72,17 @@ test('photo updates reject invalid formats and enforce size limit',()=>{
  assert.equal(photoBytes(null),null)
  for(const invalid of ['data:image/svg+xml;base64,AAAA','data:image/jpeg;base64,AA==','http://example.com',{},'x'.repeat(820001)])assert.equal(photoBytes(invalid),false)
 })
+test('date limits and disabled pickup',()=>{
+ const now=minutes('2026-12-23')+600
+ assert.ok(!allowed(defaultPlan,now+1440*8,true,now))
+ assert.ok(allowed(defaultPlan,now+1440*7,true,now))
+ assert.ok(!allowed(defaultPlan,now+1440*31,false,now))
+ assert.ok(!allowed({...defaultPlan,book:false},now+60,false,now))
+ assert.ok(!allowed({...defaultPlan,take:false},now+60,true,now))
+})
+test('cart quantity, totals and delivery address',()=>{
+ assert.equal(check({...b,cart:[21,0],total:519000}),undefined)
+ assert.equal(check({...b,cart:[0,0],total:15000}),undefined)
+ assert.equal(check({...b,place:'    '}),undefined)
+ assert.equal(check({...b,phone:'+998 90 000-00-00'}).phone,'+998900000000')
+})
