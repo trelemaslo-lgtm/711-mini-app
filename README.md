@@ -20,3 +20,6 @@ Profil, sevimlilar, mavzu va xizmat turi joriy qurilmada saqlanadi. Neon bazasid
 Admin → Stollar va vaqt orqali stol raqamlari, sig‘im, ochilish va yopilish, bron davomiyligi hamda tayyorlash vaqtini kiriting. Jadval har kun bir xil, Toshkent vaqti. Standart sozlama 09:00–22:00, 90 daqiqalik bron, 30 daqiqa tayyorlash. Matnli ish vaqtini Kafe sozlamalarida ham moslang. Demo rejimida stol kiritilmagan bo‘lsa 2, 4 va 6 kishilik uchta sinov stoli ko‘rinadi. Haqiqiy rejimda faqat admin kiritgan stollar mavjud. Demo bron va buyurtmalar shu oynadagina saqlanadi.
 
 Bronlar 30 kun oldinga, 30 daqiqa oralig‘ida, kamida 15 daqiqa avval so‘raladi. Admin tasdiqlaguncha ham stol band bo‘ladi. Buyurtmalar → Bronlarim orqali bekor qilish mumkin. Olib ketish bugun va keyingi 7 kun uchun 15 daqiqa oralig‘ida ishlaydi. Hisobotga demo ma’lumot kirmaydi.
+
+## Mahsulot rasmi va sahifalar
+Admin → Mahsulot qo‘shish yoki Tahrirlash → Rasm tanlash. JPG, PNG, WebP fayllarini 20 MB gacha tanlang. Brauzer suratni 1280 pikselgacha kichraytiradi. JPEG shaklida 600 KB gacha bo‘lgan rasm Neon bazasida saqlanadi. “Rasmni olib tashlash” tugmasidan keyin Saqlashni bosing. Rasm yo‘q bo‘lsa tanlangan belgi chiqadi. Profil va sozlamalar shu qurilmaga tegishli. Sozlamalar orqali mavzu, animatsiya, matn kattaligi va odatiy xizmat turi tanlanadi.
