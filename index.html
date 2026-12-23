@@ -237,6 +237,20 @@ button{touch-action:manipulation}
 #panel .tools button>span+span{min-width:0}
 #pageBar h1{line-height:1.2}
 @media(prefers-reduced-motion:reduce){footer:before,#modes:before{transition:none}}
+#panel label>.labelIcon{display:inline-block;vertical-align:-3px}
+#panel .tools button{flex-wrap:nowrap}
+#panel .line .step{gap:2px}
+#panel input[type=date]{min-width:0;width:100%;display:block;box-sizing:border-box}
+#panel .inline label{min-width:100px}
+#panel .line>div:not(.step){flex:1;min-width:0}
+#panel .setting:has(input){cursor:pointer}
+#panel .setting:not(:has(input)){cursor:default}
+#panel .badge{max-width:100%}
+#panel .inline{flex-wrap:wrap}
+#staff{display:inline-flex;align-items:center;gap:5px}
+@media(max-width:370px){#staff .labelIcon{display:none}#staff{font-size:12px;padding:9px}header strong{font-size:19px}#heart{width:39px;height:39px;padding:7px}header img{width:42px;height:42px}}
+@media(max-width:340px){#panel .tools{grid-template-columns:1fr}#panel .tools button{min-height:54px}#modes button{gap:2px}#modes button svg{width:13px}}
+@supports (-webkit-touch-callout:none){input,select{font-size:16px}#panel input[type=date]{-webkit-appearance:none}}
 </style>
 <script src="menu.js"></script>
 <div id="sky" aria-hidden="true"><svg viewBox="0 0 370 420" fill="currentColor"><path d="M370 420Q340 160 35 50Q330 150 370 420M335 302Q170 295 129 193Q258 184 335 302M272 205Q289 93 193 14Q166 111 272 205M181 123Q68 151 2 69Q94 48 181 123M358 365Q394 243 337 147Q274 237 358 365M348 371Q207 308 108 352Q201 426 348 371"/></svg></div>
