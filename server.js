@@ -20,7 +20,7 @@ async function verifyBot(){
   const me=await call('getMe')
   console.log('Sezon bot verified @'+me.username)
   let button=await call('getChatMenuButton')
-  if(me.username.toLowerCase()==='sezoncafebot'&&['default','commands'].includes(button.type)&&process.env.RENDER_EXTERNAL_URL?.replace(/\/$/,'')===target.slice(0,-1)){
+  if(me.username.toLowerCase()==='sezoncafebot'&&['default','commands'].includes(button.type)){
    await call('setChatMenuButton',{menu_button:{type:'web_app',text:'Menyu',web_app:{url:target}}})
    button=await call('getChatMenuButton')
   }
