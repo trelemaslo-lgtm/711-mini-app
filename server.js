@@ -49,6 +49,13 @@ function identity(raw,token){
   return Number.isSafeInteger(user.id)&&user.id>0?String(user.id):null
  }catch{return null}
 }
+function photoBytes(value){
+ if(value===null||value===undefined)return null
+ if(typeof value!=='string'||value.length>820000||!value.startsWith('data:image/jpeg;base64,'))return false
+ const bytes=Buffer.from(value.slice(23),'base64')
+ if(bytes.length<100||bytes.length>600000||bytes.readUIntBE(0,3)!==0xffd8ff||bytes.readUInt16BE(bytes.length-2)!==0xffd9)return false
+ return bytes
+}
 function validProduct(p){
  const field=(v,min,max)=>typeof v==='string'&&v.trim().length>=min&&v.length<=max&&!/[\x00-\x1f]/.test(v)
  return !!p&&field(p.name,1,70)&&field(p.category,1,35)&&p.category.trim()!=='Barchasi'&&
@@ -73,7 +80,7 @@ function check(b,menu=[],deliveryFee=fee){
  if(total>2147483647||total!==b.total)return
  return {items,delivery,mode:b.mode,phone:b.mode===modes[0]?'':phone,place:b.mode===modes[1]?'':place,total}
 }
-module.exports={validSettings,identity,check,validProduct}
+module.exports={photoBytes,validSettings,identity,check,validProduct}
 if(require.main===module){
  const pool=DATABASE_URL?new(require('pg').Pool)({connectionString:DATABASE_URL,max:4,connectionTimeoutMillis:10000}):null
  const html=read('index.html','utf8').replace('<script src="menu.js"></script>',()=>'<script>'+read('menu.js','utf8')+'</script>')
@@ -90,7 +97,14 @@ if(require.main===module){
     return res.end(html)
    }
    const uid=identity(req.headers['x-telegram'],BOT_TOKEN),admin=!!uid&&admins.includes(uid)
-   const catalog=async(all=false)=>pool?(await pool.query('SELECT * FROM cafe_menu '+(all?'':'WHERE active')+' ORDER BY id')).rows:[]
+   const image=req.url.match(/^\/photo\/(\d{1,9})\/(\d{1,9})$/)
+   if(req.method==='GET'&&image&&pool){
+    const {rows}=await pool.query('SELECT photo FROM cafe_menu WHERE id=$1 AND revision=$2 AND (active OR $3::boolean)',[image[1],image[2],admin])
+    if(!rows[0]?.photo)return reply({},404)
+    res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'private, max-age=300','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"})
+    return res.end(rows[0].photo)
+   }
+   const catalog=async(all=false)=>pool?(await pool.query('SELECT id,name,category,portion,price,active,icon,revision,(photo IS NOT NULL) AS has_photo FROM cafe_menu '+(all?'':'WHERE active')+' ORDER BY id')).rows:[]
    if(req.url==='/config'){
     if(admin)console.log('Sezon admin verified')
     const products=await catalog(admin)
@@ -125,7 +139,7 @@ if(require.main===module){
    if(req.method!=='POST')return reply({},404)
    let body=''
    req.setEncoding('utf8')
-   for await(const part of req){body+=part;if(body.length>4096)return reply({},413)}
+   for await(const part of req){body+=part;if(body.length>(req.url==='/menu'?830000:4096))return reply({},413)}
    let b
    try{b=JSON.parse(body)}catch{return reply({},400)}
    if(req.url==='/admin/plan'){
@@ -158,10 +172,12 @@ if(require.main===module){
    }
    if(editing){
     if(!validProduct(b))return reply({},400)
+    const photo=photoBytes(b.photo)
+    if(photo===false)return reply({},400)
     const values=[b.name.trim(),b.category.trim(),b.portion.trim(),b.price,b.active,b.icon]
     const result=b.id===undefined?
-     await pool.query('INSERT INTO cafe_menu(name,category,portion,price,active,icon) VALUES($1,$2,$3,$4,$5,$6) RETURNING id',values):
-     await pool.query('UPDATE cafe_menu SET name=$1,category=$2,portion=$3,price=$4,active=$5,icon=$6,revision=revision+1 WHERE id=$7 AND revision=$8 RETURNING id',[...values,b.id,b.revision])
+     await pool.query('INSERT INTO cafe_menu(name,category,portion,price,active,icon,photo) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING id',[...values,photo]):
+     await pool.query('UPDATE cafe_menu SET name=$1,category=$2,portion=$3,price=$4,active=$5,icon=$6,photo=CASE WHEN $9::boolean THEN $10::bytea ELSE photo END,revision=revision+1 WHERE id=$7 AND revision=$8 RETURNING id',[...values,b.id,b.revision,b.photo!==undefined,photo])
     return reply(result.rows[0]||{},result.rowCount?200:409)
    }
    if(req.url==='/staff'&&admin&&states.includes(b?.status)&&/^\d+$/.test(b.id)){
